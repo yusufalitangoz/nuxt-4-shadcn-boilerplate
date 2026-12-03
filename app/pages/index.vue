@@ -7,15 +7,12 @@ definePageMeta({
   title: "meta.home.title",
 });
 
-z.config({ jitless: true });
-
-const validationSchema = toTypedSchema(
-  z.object({
-    name: z.string().min(5).max(32),
-  }),
-);
+const formSchema = z.object({
+  name: z.string().trim().min(5).max(32),
+});
 const { handleSubmit, resetForm } = useForm({
-  validationSchema,
+  validationSchema: formSchema,
+  initialValues: { name: "" },
 });
 const { $toast } = useNuxtApp();
 const loading = ref(false);
@@ -58,7 +55,7 @@ const onSubmit = handleSubmit(async (values) => {
         </Button>
         <Button as-child>
           <NuxtLink
-            to="https://github.com/yusufalitangoz/nuxt-shadcn-boilerplate"
+            to="https://github.com/yusufalitangoz/nuxt-4-shadcn-boilerplate"
             target="_blank"
           >
             <Icon name="simple-icons:github" />

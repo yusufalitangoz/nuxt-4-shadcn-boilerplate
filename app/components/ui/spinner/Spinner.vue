@@ -11,6 +11,6 @@ const props = defineProps<{
     name="lucide:loader-circle"
     role="status"
     aria-label="Loading"
-    :class="cn('animate-spin', props.class)"
+    :class="cn('size-4 animate-spin', props.class)"
   />
 </template>

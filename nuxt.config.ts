@@ -1,8 +1,15 @@
+import tailwindcss from "@tailwindcss/vite";
+
+const repositoryUrl =
+  "https://github.com/yusufalitangoz/nuxt-4-shadcn-boilerplate";
+const sourceUrl = `${repositoryUrl}/blob/main`;
+
 export default defineNuxtConfig({
+  css: ["~/assets/css/tailwind.css"],
+  vite: { plugins: [tailwindcss()] },
   modules: [
     "@pinia/nuxt",
     "pinia-plugin-persistedstate/nuxt",
-    "@nuxtjs/tailwindcss",
     "@nuxtjs/color-mode",
     "@vee-validate/nuxt",
     "vue-sonner/nuxt",
@@ -21,7 +28,7 @@ export default defineNuxtConfig({
     "@nuxt/a11y",
     "nuxt-svgo",
   ],
-  compatibilityDate: "2026-03-22",
+  compatibilityDate: "2026-12-03",
   fonts: {
     families: [
       {
@@ -62,9 +69,15 @@ export default defineNuxtConfig({
                 "Main landing page with external links to Nuxt, Shadcn, and GitHub. Includes package.json display and example form.",
             },
             {
-              title: "Error",
-              href: "/error",
-              description: "Error page displaying HTTP status code.",
+              title: "About",
+              href: "/about",
+              description: "About the Nuxt 4 and shadcn-vue boilerplate.",
+            },
+            {
+              title: "Error Template",
+              href: `${sourceUrl}/app/error.vue`,
+              description:
+                "Nuxt error template displaying the HTTP status code.",
             },
           ],
         },
@@ -74,20 +87,21 @@ export default defineNuxtConfig({
           links: [
             {
               title: "Header",
-              href: "/components/layout/header",
+              href: `${sourceUrl}/app/components/layout/Header.vue`,
               description:
                 "Fixed header with navigation menu, logo, color mode toggle, language switcher dropdown, and mobile responsive sheet menu.",
             },
             {
               title: "Footer",
-              href: "/components/layout/footer",
+              href: `${sourceUrl}/app/components/layout/Footer.vue`,
               description:
                 "Footer with logo, social media links, navigation links, and copyright year.",
             },
             {
               title: "Logo",
-              href: "/components/layout/logo",
-              description: "Logo component with link to home page.",
+              href: `${sourceUrl}/app/components/layout/Logo.vue`,
+              description:
+                "Logo rendered with NuxtImg and linked to the home page.",
             },
           ],
         },
@@ -97,7 +111,7 @@ export default defineNuxtConfig({
           links: [
             {
               title: "Link Groups Store",
-              href: "/stores/link-groups",
+              href: `${sourceUrl}/app/stores/link-groups.ts`,
               description:
                 "Pinia store managing general navigation links and social media links.",
             },
@@ -108,16 +122,10 @@ export default defineNuxtConfig({
           description: "TypeScript type definitions",
           links: [
             {
-              title: "Link",
-              href: "/types",
+              title: "Link and LinkGroup",
+              href: `${sourceUrl}/app/types/index.ts`,
               description:
-                "Link type with optional icon, required name and to path.",
-            },
-            {
-              title: "LinkGroup",
-              href: "/types",
-              description:
-                "LinkGroup type containing array of links and group name.",
+                "Links define a name, destination, and optional icon. Link groups contain a group name and a list of links.",
             },
           ],
         },
@@ -128,7 +136,7 @@ export default defineNuxtConfig({
           links: [
             {
               title: "Shadcn Vue Components",
-              href: "/components/ui",
+              href: `${repositoryUrl}/tree/main/app/components/ui`,
               description: "Collection of accessible UI components.",
             },
           ],
@@ -139,7 +147,7 @@ export default defineNuxtConfig({
           links: [
             {
               title: "cn() - Class Name Utility",
-              href: "/utils",
+              href: `${sourceUrl}/app/utils/index.ts`,
               description:
                 "Combines clsx and tailwind-merge for optimal className handling. Merges Tailwind classes intelligently.",
             },
@@ -159,7 +167,7 @@ export default defineNuxtConfig({
               title: "English (en)",
               href: "/en",
               description:
-                "Secondary language. Complete translation coverage for all UI strings.",
+                "English locale for site metadata, navigation, theme controls, and error messages.",
             },
           ],
         },
@@ -192,10 +200,10 @@ export default defineNuxtConfig({
           description: "Styling technologies",
           links: [
             {
-              title: "Tailwind CSS",
-              href: "/",
+              title: "Tailwind CSS 4",
+              href: `${sourceUrl}/app/assets/css/tailwind.css`,
               description:
-                "Utility-first CSS framework, oklch color system, CSS variables, and @theme inline configuration.",
+                "Tailwind CSS 4 runs through @tailwindcss/vite. Theme tokens use OKLCH colors, CSS variables, and @theme inline configuration.",
             },
             {
               title: "CSS Variables",
@@ -227,10 +235,10 @@ export default defineNuxtConfig({
                 "Official Vue state management with setup stores syntax. Integrates with pinia-plugin-persistedstate for localStorage persistence.",
             },
             {
-              title: "Vee-validate + Zod",
-              href: "/",
+              title: "VeeValidate 5 beta and Zod 4",
+              href: `${sourceUrl}/app/pages/index.vue`,
               description:
-                "Form validation using useForm, handleSubmit, and toTypedSchema. Zod schemas with jitless mode enabled via z.config().",
+                "The example form passes a Zod 4 object schema directly to VeeValidate useForm and receives validated values in handleSubmit.",
             },
             {
               title: "VueUse",
@@ -276,9 +284,15 @@ export default defineNuxtConfig({
           links: [
             {
               title: "Nuxt DevTools",
-              href: "/",
+              href: "https://nuxt.com/modules/devtools",
               description:
-                "Built-in development tools enabled for debugging and inspection.",
+                "Nuxt DevTools 4 is enabled for debugging and inspection in development.",
+            },
+            {
+              title: "Nuxt A11y",
+              href: "https://nuxt.com/modules/a11y",
+              description:
+                "Automated accessibility scans during development, powered by axe-core.",
             },
             {
               title: "ESLint",
@@ -314,7 +328,7 @@ export default defineNuxtConfig({
               title: "Nuxt Security",
               href: "/",
               description:
-                "Security headers and protections. robots blockNonSeoBots enabled.",
+                "Nuxt Security applies security headers. Nuxt Robots manages crawler directives.",
             },
             {
               title: "Nuxt SEO",
@@ -336,9 +350,9 @@ export default defineNuxtConfig({
           links: [
             {
               title: "Cloudflare Workers",
-              href: "/",
+              href: `${sourceUrl}/nuxt.config.ts`,
               description:
-                "Configured via wrangler.jsonc for Cloudflare Workers deployment.",
+                "The Nitro cloudflare-module preset generates the Wrangler deployment configuration from nuxt.config.ts.",
             },
             {
               title: "Package Manager",
@@ -350,7 +364,7 @@ export default defineNuxtConfig({
         },
         {
           title: "Project Scripts",
-          description: "Available npm/bun scripts",
+          description: "Available Bun scripts",
           links: [
             {
               title: "bun dev",
@@ -373,14 +387,24 @@ export default defineNuxtConfig({
               description: "Preview production build locally.",
             },
             {
-              title: "bun lint:fix",
-              href: "/",
+              title: "bun run lint",
+              href: `${sourceUrl}/package.json`,
+              description: "Check code with ESLint.",
+            },
+            {
+              title: "bun run typecheck",
+              href: `${sourceUrl}/package.json`,
+              description: "Check Nuxt and TypeScript types.",
+            },
+            {
+              title: "bun run lint:fix",
+              href: `${sourceUrl}/package.json`,
               description:
                 "Run ESLint with --fix, Prettier write, and typecheck.",
             },
             {
-              title: "bun postinstall",
-              href: "/",
+              title: "bun run postinstall",
+              href: `${sourceUrl}/package.json`,
               description:
                 "Run nuxt prepare to generate .nuxt directory and types.",
             },
@@ -390,7 +414,7 @@ export default defineNuxtConfig({
       notes: [
         "Contributing: This is an open source boilerplate project. Fork the repository, create a feature branch, commit changes, and open a Pull Request.",
         "License: MIT License - see LICENSE file for details.",
-        "Repository: https://github.com/yusufalitangoz/nuxt-shadcn-boilerplate",
+        `Repository ${repositoryUrl}`,
       ],
     },
     contentSignal: {
